@@ -1,0 +1,28 @@
+[project]
+name = "algotrading"
+version = "0.1.0"
+description = "Personal algorithmic trading system — paper trading + daily metrics"
+requires-python = ">=3.11"
+dependencies = [
+    "alpaca-py>=0.43.4",
+    "pydantic-settings>=2.14.0",
+    "structlog>=25.5.0",
+    "typer>=0.25.1",
+]
+
+[project.scripts]
+algotrading = "algotrading.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.9,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-mock>=3.15.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

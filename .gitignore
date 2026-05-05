@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# uv
+.python-version
+
+# Env / secrets
+.env
+.env.local
+
+# Data / databases
+db/*.db
+db/*.db-journal
+db/*.db-wal
+db/*.db-shm
+
+# Local docs / scratch (designs, strategy notes, ideas — kept off the remote)
+docs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
