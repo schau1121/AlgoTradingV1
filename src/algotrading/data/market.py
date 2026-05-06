@@ -7,6 +7,17 @@ from alpaca.data.requests import StockBarsRequest, StockLatestQuoteRequest
 from alpaca.data.timeframe import TimeFrame
 
 
+def _bar_to_dict(b) -> dict:
+    return {
+        "timestamp": b.timestamp,
+        "open": float(b.open),
+        "high": float(b.high),
+        "low": float(b.low),
+        "close": float(b.close),
+        "volume": int(b.volume),
+    }
+
+
 class MarketData:
     """Market data fetcher backed by Alpaca's free historical/latest endpoints."""
 
@@ -27,6 +38,9 @@ class MarketData:
     def daily_bars(self, symbol: str, lookback_days: int = 30) -> list[dict]:
         end = datetime.now(timezone.utc)
         start = end - timedelta(days=lookback_days)
+        return self.bars_between(symbol, start, end)
+
+    def bars_between(self, symbol: str, start: datetime, end: datetime) -> list[dict]:
         req = StockBarsRequest(
             symbol_or_symbols=symbol,
             timeframe=TimeFrame.Day,
@@ -34,14 +48,4 @@ class MarketData:
             end=end,
         )
         bars = self._client.get_stock_bars(req)
-        return [
-            {
-                "timestamp": b.timestamp,
-                "open": float(b.open),
-                "high": float(b.high),
-                "low": float(b.low),
-                "close": float(b.close),
-                "volume": int(b.volume),
-            }
-            for b in bars[symbol]
-        ]
+        return [_bar_to_dict(b) for b in bars[symbol]]
